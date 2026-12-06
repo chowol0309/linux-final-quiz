@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101e3b">
+<title>리눅스 기말 암기</title>
+<style>
+:root{--navy:#101e3b;--blue:#385cf6;--ink:#1c2840;--muted:#71809c;--line:#e4e9f2;--bg:#f5f7fc;--green:#0b9471;--red:#ce4860;color-scheme:light}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--bg);font-family:Pretendard,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;line-height:1.55}
+button,input,textarea{font:inherit}button{cursor:pointer}
+.top{background:linear-gradient(128deg,#0d1830,#182c52);color:#fff;padding:20px 0 64px}
+.wrap{max-width:1100px;margin:0 auto;padding:0 18px}
+.top .eyebrow{font-size:12px;color:#aabffc;font-weight:800}
+.top h1{margin:6px 0 4px;font-size:clamp(22px,4vw,32px);letter-spacing:-1px;font-weight:880}
+.top p{margin:0;color:#cad4e9;font-size:13px}
+.layout{display:grid;grid-template-columns:290px minmax(0,1fr);gap:18px;margin-top:-46px;padding-bottom:50px;align-items:start}
+.card{background:#fff;border:1px solid #e8edf5;border-radius:20px;box-shadow:0 12px 40px rgba(21,37,81,.065)}
+#side{padding:18px}
+.label{font-size:11px;color:var(--muted);font-weight:800;margin:14px 0 7px}.label:first-child{margin-top:0}
+.seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:6px}
+.seg button{border:1px solid var(--line);background:#fff;border-radius:10px;padding:8px 4px;font-size:12px;font-weight:780;color:#56647d;display:flex;flex-direction:column;align-items:center;line-height:1.3}
+.seg button small{font-size:10px;color:#8b96ac;font-weight:700}
+.seg button.on{border-color:#92a7ff;background:#eef2ff;color:#2e4aca}.seg button.on small{color:#667bd6}
+.chk{display:flex;gap:8px;align-items:center;font-size:12px;font-weight:650;margin-top:14px}.chk input{width:16px;height:16px;accent-color:var(--blue)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
+.stats b{display:block;font-size:19px;color:#1f3258;line-height:1.2}.stats span{font-size:10px;color:#8491aa}
+.link{border:0;background:none;color:#8792a7;font-size:11px;text-decoration:underline;padding:0;margin-top:12px}
+#quiz{padding:26px 30px 22px;min-height:420px}
+.meta{display:flex;align-items:center;gap:6px;flex-wrap:wrap}.grow{flex:1}
+.pill{border-radius:999px;padding:4px 10px;font-size:10.5px;font-weight:850;background:#edf2ff;color:#385bd6}
+.pill.soft{background:#f2f4f9;color:#7f8ca3}.pill.say{background:#fff3df;color:#976620}.pill.gen{background:#e8f7f0;color:#13805d}
+.count{font-size:12px;color:#8090aa;font-weight:750}
+.bar{height:6px;background:#edf1f9;border-radius:9px;overflow:hidden;margin:14px 0 22px}.bar i{display:block;height:100%;background:#3f63ee}
+.q{font-size:clamp(18px,2.2vw,22px);font-weight:850;letter-spacing:-.5px;line-height:1.5;margin:0 0 16px;word-break:keep-all;overflow-wrap:anywhere}
+pre{font-family:ui-monospace,Consolas,"D2Coding","Malgun Gothic",monospace;white-space:pre-wrap;word-break:break-all;margin:0}
+.ctx{background:#f5f7fb;border-radius:12px;padding:13px 15px;font-size:13px;line-height:1.75;color:#3d4b63;margin-bottom:16px}
+#inp{width:100%;border:1.5px solid #d6deec;border-radius:13px;padding:14px 15px;font-family:ui-monospace,Consolas,"Malgun Gothic",monospace;font-size:15px;outline:none;resize:vertical}
+#inp:focus{border-color:#7d97fb;box-shadow:0 0 0 4px #e6ecff}
+.row{display:flex;gap:9px;align-items:center;margin-top:12px}.row .primary{margin-left:auto}
+.hint{font-size:12px;color:#8a96a9}
+.primary{border:0;border-radius:12px;padding:12px 20px;background:var(--blue);color:#fff;font-weight:800;font-size:14px}
+.ghost{border:1px solid #d8e0ef;background:#fff;color:#3a4c6b;border-radius:12px;padding:11px 15px;font-weight:750;font-size:13px}
+.good,.bad{flex:1;border:0;border-radius:12px;padding:13px;font-weight:850;font-size:14px}.good{background:#e3f7ee;color:#0b7c5c}.bad{background:#ffe9ed;color:#b63350}
+.answer{white-space:pre-wrap;font-family:ui-monospace,Consolas,"Malgun Gothic",monospace;background:#f0fcf7;border:1px solid #c6eedc;border-radius:13px;padding:14px 16px;font-size:14.5px;line-height:1.75;color:#174c3b}
+.opts.say .t,.answer.say,.ans.say{font-family:inherit;word-break:keep-all}
+.ex{font-size:13px;color:#5b6a84;margin:10px 2px 0}
+.mine{border-radius:12px;padding:11px 14px;font-size:14px;margin-bottom:10px}.mine.ok{background:#f0fcf7;color:#0b7c5c}.mine.no{background:#fff4f5;color:#a33a52;text-decoration:line-through;text-decoration-color:#e7a0b0}
+.fb{border-radius:15px;padding:14px 16px;border:1px solid #c6eedc;background:#ecfbf5;color:#2e5f4d;font-size:13px;line-height:1.75;margin-top:12px}
+.fb.no{background:#fff1f3;border-color:#f3d3d9;color:#754451}
+.fb strong{display:block;font-size:14px;color:#097d5d;margin-bottom:6px}.fb.no strong{color:#b63350}
+.fb .ans{font-size:15px;font-weight:700;color:#1c2840;background:#ffffffa8;border-radius:9px;padding:9px 12px}
+.fb p{margin:8px 0 0;white-space:pre-line;word-break:keep-all}.fb .alt{font-size:12px;opacity:.85}
+.tiny{border:0;background:none;color:#8792a7;font-size:12px;text-decoration:underline;margin-top:8px;padding:4px 0}
+.opts{display:flex;flex-direction:column;gap:9px}
+.opt{display:flex;gap:12px;align-items:center;text-align:left;background:#fff;border:1.5px solid #e1e7f0;border-radius:13px;padding:13px 14px;color:#2e3a50;font-weight:650}
+.opt .n{flex:none;width:26px;height:26px;border-radius:8px;background:#f0f3fa;color:#73819d;display:grid;place-items:center;font-size:12px;font-weight:800}
+.opt .t{flex:1;white-space:pre-wrap;font-family:ui-monospace,Consolas,"Malgun Gothic",monospace;font-size:13.5px;word-break:break-all}
+.opt:hover:not(:disabled){border-color:#8da6fd;background:#f8faff}
+.opt.right{border-color:#47bb90;background:#f0fcf7}.opt.right .n{background:#15a87b;color:#fff}
+.opt.wrongpick{border-color:#e38ca1;background:#fff4f5}.opt.wrongpick .n{background:#d95875;color:#fff}
+.opt:disabled{cursor:default}
+.foot{display:flex;align-items:center;gap:10px;border-top:1px solid #edf0f5;margin-top:22px;padding-top:16px}
+.star{border:0;background:none;color:#687790;font-size:13px;font-weight:750;padding:6px 2px}.star.on{color:#b47a12}
+.empty{text-align:center;padding:70px 20px}.empty h2{font-size:19px;margin:0 0 6px}.empty p{color:#71809d;font-size:13px;margin:0}
+@media(max-width:760px){
+ .top{padding:16px 0 56px}.layout{display:flex;flex-direction:column;gap:12px;margin-top:-42px}
+ #quiz{padding:20px 16px 16px;min-height:0;width:100%}#side{width:100%;padding:15px}
+ .seg button{font-size:11.5px;padding:7px 2px}
+}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap"><div class="eyebrow">리눅스 기말 · 5장 · 6장 · 10장</div><h1>달달 외우기 <span id="total"></span>문제</h1><p>6장 작업 예약(at · crontab) 제외 · 답안 문제 + 따라해보기 · 혼자해보기 + 5장 숫자 변환은 풀 때마다 새 숫자</p></div></header>
+<div class="wrap layout">
+<main class="card" id="quiz" aria-live="polite"></main>
+<aside class="card" id="side"></aside>
+</div>
+<script>
+/*DATA*/
+/*APP*/
+</script>
+</body>
+</html>

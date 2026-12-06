@@ -1,0 +1,641 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101e3b">
+<title>리눅스 기말 암기</title>
+<style>
+:root{--navy:#101e3b;--blue:#385cf6;--ink:#1c2840;--muted:#71809c;--line:#e4e9f2;--bg:#f5f7fc;--green:#0b9471;--red:#ce4860;color-scheme:light}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--bg);font-family:Pretendard,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;line-height:1.55}
+button,input,textarea{font:inherit}button{cursor:pointer}
+.top{background:linear-gradient(128deg,#0d1830,#182c52);color:#fff;padding:20px 0 64px}
+.wrap{max-width:1100px;margin:0 auto;padding:0 18px}
+.top .eyebrow{font-size:12px;color:#aabffc;font-weight:800}
+.top h1{margin:6px 0 4px;font-size:clamp(22px,4vw,32px);letter-spacing:-1px;font-weight:880}
+.top p{margin:0;color:#cad4e9;font-size:13px}
+.layout{display:grid;grid-template-columns:290px minmax(0,1fr);gap:18px;margin-top:-46px;padding-bottom:50px;align-items:start}
+.card{background:#fff;border:1px solid #e8edf5;border-radius:20px;box-shadow:0 12px 40px rgba(21,37,81,.065)}
+#side{padding:18px}
+.label{font-size:11px;color:var(--muted);font-weight:800;margin:14px 0 7px}.label:first-child{margin-top:0}
+.seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:6px}
+.seg button{border:1px solid var(--line);background:#fff;border-radius:10px;padding:8px 4px;font-size:12px;font-weight:780;color:#56647d;display:flex;flex-direction:column;align-items:center;line-height:1.3}
+.seg button small{font-size:10px;color:#8b96ac;font-weight:700}
+.seg button.on{border-color:#92a7ff;background:#eef2ff;color:#2e4aca}.seg button.on small{color:#667bd6}
+.chk{display:flex;gap:8px;align-items:center;font-size:12px;font-weight:650;margin-top:14px}.chk input{width:16px;height:16px;accent-color:var(--blue)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
+.stats b{display:block;font-size:19px;color:#1f3258;line-height:1.2}.stats span{font-size:10px;color:#8491aa}
+.link{border:0;background:none;color:#8792a7;font-size:11px;text-decoration:underline;padding:0;margin-top:12px}
+#quiz{padding:26px 30px 22px;min-height:420px}
+.meta{display:flex;align-items:center;gap:6px;flex-wrap:wrap}.grow{flex:1}
+.pill{border-radius:999px;padding:4px 10px;font-size:10.5px;font-weight:850;background:#edf2ff;color:#385bd6}
+.pill.soft{background:#f2f4f9;color:#7f8ca3}.pill.say{background:#fff3df;color:#976620}.pill.gen{background:#e8f7f0;color:#13805d}
+.count{font-size:12px;color:#8090aa;font-weight:750}
+.bar{height:6px;background:#edf1f9;border-radius:9px;overflow:hidden;margin:14px 0 22px}.bar i{display:block;height:100%;background:#3f63ee}
+.q{font-size:clamp(18px,2.2vw,22px);font-weight:850;letter-spacing:-.5px;line-height:1.5;margin:0 0 16px;word-break:keep-all;overflow-wrap:anywhere}
+pre{font-family:ui-monospace,Consolas,"D2Coding","Malgun Gothic",monospace;white-space:pre-wrap;word-break:break-all;margin:0}
+.ctx{background:#f5f7fb;border-radius:12px;padding:13px 15px;font-size:13px;line-height:1.75;color:#3d4b63;margin-bottom:16px}
+#inp{width:100%;border:1.5px solid #d6deec;border-radius:13px;padding:14px 15px;font-family:ui-monospace,Consolas,"Malgun Gothic",monospace;font-size:15px;outline:none;resize:vertical}
+#inp:focus{border-color:#7d97fb;box-shadow:0 0 0 4px #e6ecff}
+.row{display:flex;gap:9px;align-items:center;margin-top:12px}.row .primary{margin-left:auto}
+.hint{font-size:12px;color:#8a96a9}
+.primary{border:0;border-radius:12px;padding:12px 20px;background:var(--blue);color:#fff;font-weight:800;font-size:14px}
+.ghost{border:1px solid #d8e0ef;background:#fff;color:#3a4c6b;border-radius:12px;padding:11px 15px;font-weight:750;font-size:13px}
+.good,.bad{flex:1;border:0;border-radius:12px;padding:13px;font-weight:850;font-size:14px}.good{background:#e3f7ee;color:#0b7c5c}.bad{background:#ffe9ed;color:#b63350}
+.answer{white-space:pre-wrap;font-family:ui-monospace,Consolas,"Malgun Gothic",monospace;background:#f0fcf7;border:1px solid #c6eedc;border-radius:13px;padding:14px 16px;font-size:14.5px;line-height:1.75;color:#174c3b}
+.opts.say .t,.answer.say,.ans.say{font-family:inherit;word-break:keep-all}
+.ex{font-size:13px;color:#5b6a84;margin:10px 2px 0}
+.mine{border-radius:12px;padding:11px 14px;font-size:14px;margin-bottom:10px}.mine.ok{background:#f0fcf7;color:#0b7c5c}.mine.no{background:#fff4f5;color:#a33a52;text-decoration:line-through;text-decoration-color:#e7a0b0}
+.fb{border-radius:15px;padding:14px 16px;border:1px solid #c6eedc;background:#ecfbf5;color:#2e5f4d;font-size:13px;line-height:1.75;margin-top:12px}
+.fb.no{background:#fff1f3;border-color:#f3d3d9;color:#754451}
+.fb strong{display:block;font-size:14px;color:#097d5d;margin-bottom:6px}.fb.no strong{color:#b63350}
+.fb .ans{font-size:15px;font-weight:700;color:#1c2840;background:#ffffffa8;border-radius:9px;padding:9px 12px}
+.fb p{margin:8px 0 0;white-space:pre-line;word-break:keep-all}.fb .alt{font-size:12px;opacity:.85}
+.tiny{border:0;background:none;color:#8792a7;font-size:12px;text-decoration:underline;margin-top:8px;padding:4px 0}
+.opts{display:flex;flex-direction:column;gap:9px}
+.opt{display:flex;gap:12px;align-items:center;text-align:left;background:#fff;border:1.5px solid #e1e7f0;border-radius:13px;padding:13px 14px;color:#2e3a50;font-weight:650}
+.opt .n{flex:none;width:26px;height:26px;border-radius:8px;background:#f0f3fa;color:#73819d;display:grid;place-items:center;font-size:12px;font-weight:800}
+.opt .t{flex:1;white-space:pre-wrap;font-family:ui-monospace,Consolas,"Malgun Gothic",monospace;font-size:13.5px;word-break:break-all}
+.opt:hover:not(:disabled){border-color:#8da6fd;background:#f8faff}
+.opt.right{border-color:#47bb90;background:#f0fcf7}.opt.right .n{background:#15a87b;color:#fff}
+.opt.wrongpick{border-color:#e38ca1;background:#fff4f5}.opt.wrongpick .n{background:#d95875;color:#fff}
+.opt:disabled{cursor:default}
+.foot{display:flex;align-items:center;gap:10px;border-top:1px solid #edf0f5;margin-top:22px;padding-top:16px}
+.star{border:0;background:none;color:#687790;font-size:13px;font-weight:750;padding:6px 2px}.star.on{color:#b47a12}
+.empty{text-align:center;padding:70px 20px}.empty h2{font-size:19px;margin:0 0 6px}.empty p{color:#71809d;font-size:13px;margin:0}
+@media(max-width:760px){
+ .top{padding:16px 0 56px}.layout{display:flex;flex-direction:column;gap:12px;margin-top:-42px}
+ #quiz{padding:20px 16px 16px;min-height:0;width:100%}#side{width:100%;padding:15px}
+ .seg button{font-size:11.5px;padding:7px 2px}
+}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap"><div class="eyebrow">리눅스 기말 · 5장 · 6장 · 10장</div><h1>달달 외우기 <span id="total"></span>문제</h1><p>6장 작업 예약(at · crontab) 제외 · 답안 문제 + 따라해보기 · 혼자해보기 + 5장 숫자 변환은 풀 때마다 새 숫자</p></div></header>
+<div class="wrap layout">
+<main class="card" id="quiz" aria-live="polite"></main>
+<aside class="card" id="side"></aside>
+</div>
+<script>
+// 5장 · 6장(작업 예약 제외) · 10장 문제
+// k: 'cmd' = 직접 쳐서 채점, 'say' = 설명형(스스로 채점)
+// a: 문자열 또는 배열(여러 줄 명령), alt: 다른 정답들
+const Q = [];
+function add(c, g, k, q, a, o = {}) { Q.push({ c, g, k, q, a, ex: o.ex || '', ctx: o.ctx || '', alt: o.alt || [], key: !!o.key }); }
+
+/* ───────────── 5장 파일 접근 권한 ───────────── */
+add(5,'속성','cmd','파일의 속성(종류 · 권한 · 소유자 · 크기 등)을 확인하는 명령은?','ls -l',{ex:'ls -l 한 줄 = 종류+권한 / 하드 링크 수 / 소유자 / 그룹 / 크기(바이트) / 수정 날짜 / 이름'});
+add(5,'속성','cmd','파일의 종류를 알려 주는 명령은?','file');
+add(5,'속성','cmd','사용자가 속한 그룹을 알려 주는 명령은?','groups');
+add(5,'속성','say','ls -l 결과 맨 앞 글자 - 와 d 의 뜻은?','- 는 일반 파일, d 는 디렉터리');
+add(5,'속성','say','다음 ls -l 결과에서 1, user1, user1, 223 은 각각 무엇인가?','1 = 하드 링크 개수\nuser1 = 파일 소유자의 로그인 ID\nuser1 = 파일이 속한 그룹 이름\n223 = 파일 크기(바이트)',{ctx:'-r--r--r-- 1 user1 user1 223 7월 10 17:41 test.txt'});
+add(5,'카테고리','say','리눅스가 접근 권한을 적용할 때 사용자를 나누는 세 카테고리는? (기호까지)','소유자(u), 그룹(g), 기타 사용자(o)\n셋 다 = a',{ex:'"관리자"는 카테고리가 아님 (객관식 함정)'});
+add(5,'카테고리','say','접근 권한의 세 가지 종류는? (기호와 숫자까지)','읽기 r = 4\n쓰기 w = 2\n실행 x = 1\n권한 없음은 -');
+add(5,'카테고리','say','접근 권한이란? (답안 9번)','파일을 읽고 쓰고 실행할 수 있는 권한으로, 사용자의 파일을 보호하는 가장 기본적인 보안 기능.\n소유자 · 그룹 · 기타 사용자 세 카테고리로 나눠 적용한다.');
+add(5,'의미','say','파일에 대한 r, w, x 권한은 각각 무엇을 할 수 있나?','r: 파일을 읽거나 복사\nw: 파일을 수정 · 이동 · 삭제 (디렉터리에 쓰기 권한도 있어야 함)\nx: 파일을 실행 (셸 스크립트 · 실행 파일)');
+add(5,'의미','say','디렉터리에 대한 r, w, x 권한은 각각 무엇을 할 수 있나?','r: ls 로 디렉터리 목록 보기\nw: 파일 생성 · 삭제\nx: cd 로 이동, 파일을 디렉터리로 이동 · 복사');
+add(5,'의미','say','디렉터리에 실행 권한이 없다는 것은 무슨 뜻인가?','cd 명령으로 그 디렉터리로 이동할 수 없다');
+add(5,'의미','say','파일 권한 rwxr-xr-x — 소유자 · 그룹 · 기타 사용자가 할 수 있는 일은?','소유자: 내용 보기, 수정 및 삭제, 실행\n그룹: 내용 보기, 실행\n기타: 내용 보기, 실행');
+add(5,'의미','say','파일 권한 rw-r--r-- — 소유자 · 그룹 · 기타 사용자가 할 수 있는 일은?','소유자: 내용 보기, 수정 및 삭제\n그룹: 내용 보기\n기타: 내용 보기');
+add(5,'의미','say','파일 권한 r--r--r-- — 소유자 · 그룹 · 기타 사용자가 할 수 있는 일은?','셋 다 파일 내용 보기만 가능');
+add(5,'의미','say','/etc 의 group, passwd, shadow 파일 권한 (소유자 / 그룹 / 기타) — 답안 13번 기준','group: rw / r / r\npasswd: rw / r / r\nshadow: --- / --- / ---',{ex:'답안지 기준. shadow 는 일반 사용자가 못 읽는다는 게 핵심'});
+add(5,'chmod','cmd','접근 권한을 바꾸는 명령은?','chmod');
+add(5,'chmod','say','chmod 의 두 가지 모드는?','기호 모드: 문자와 기호로 권한 표시 (u+x)\n숫자 모드: 숫자로 권한 표시 (755)');
+add(5,'chmod','say','chmod 기호 모드에서 + , - , = 의 뜻은?','+ 권한 부여\n- 권한 제거\n= 지정한 권한으로 설정 (나머지는 제거)');
+add(5,'chmod','say','chmod u+w,g-w test.txt 처럼 한 번에 여러 개 바꿀 때 주의할 점은?','쉼표로만 이어 쓰고, 쉼표 앞뒤에 공백이 있으면 안 된다');
+add(5,'chmod','say','숫자 모드에서 항상 세 자리를 다 써야 하는 이유는?','자리마다 소유자 · 그룹 · 기타를 뜻하므로, 바꾸지 않는 카테고리의 권한도 반드시 같이 적어야 한다');
+add(5,'chmod','say','r-x 를 숫자로 환산하는 과정은?','있으면 1, 없으면 0 → 101\n자리값 4, 0, 1 → 더하면 5');
+add(5,'chmod','say','다음 권한을 숫자로: ① rwxr-xr-x ② rw-r--r-- ③ rw-r----- ④ r--r--r-- ⑤ r-xr-xr-x','① 755 ② 644 ③ 640 ④ 444 ⑤ 555');
+// 따라해보기 기호 모드
+add(5,'기호','cmd','test.txt (현재 r--r--r--) 그룹에 쓰기와 실행 권한을 부여 — 기호 모드','chmod g+wx test.txt',{alt:['chmod g+xw test.txt'],ex:'결과 r--rwxr--'});
+add(5,'기호','cmd','test.txt (현재 r--rwxr--) 기타 사용자에게 실행 권한을 부여 — 기호 모드','chmod o+x test.txt',{ex:'결과 r--rwxr-x'});
+add(5,'기호','cmd','test.txt (현재 r--rwxr-x) 그룹과 기타 사용자의 실행 권한을 제거 — 기호 모드','chmod go-x test.txt',{alt:['chmod og-x test.txt','chmod g-x,o-x test.txt'],ex:'결과 r--rw-r--'});
+add(5,'기호','cmd','test.txt (현재 r--rw-r--) 모두에게 실행 권한을 부여 — 기호 모드','chmod a+x test.txt',{alt:['chmod ugo+x test.txt','chmod +x test.txt'],ex:'결과 r-xrwxr-x'});
+add(5,'기호','cmd','test.txt (현재 r-xrwxr-x) 소유자에게 쓰기 권한을 부여하고 그룹의 쓰기 권한은 제거 — 기호 모드','chmod u+w,g-w test.txt',{alt:['chmod g-w,u+w test.txt'],ex:'결과 rwxr-xr-x · 쉼표 앞뒤 공백 금지'});
+// 혼자해보기 기호 모드 (rwxr-xr-x 에서 시작)
+add(5,'기호','cmd','[혼자해보기] test.txt (현재 rwxr-xr-x) 모든 사용자의 실행 권한을 한 번에 제거','chmod a-x test.txt',{alt:['chmod ugo-x test.txt','chmod -x test.txt'],ex:'결과 rw-r--r--'});
+add(5,'기호','cmd','[혼자해보기] test.txt (현재 rw-r--r--) 그룹과 기타 사용자에게 쓰기 권한을 한 번에 부여','chmod go+w test.txt',{alt:['chmod og+w test.txt'],ex:'결과 rw-rw-rw-'});
+add(5,'기호','cmd','[혼자해보기] test.txt (현재 rw-rw-rw-) 그룹과 기타 사용자의 읽기, 쓰기 권한을 한 번에 모두 제거','chmod go-rw test.txt',{alt:['chmod og-rw test.txt','chmod go-wr test.txt','chmod og-wr test.txt'],ex:'결과 rw-------'});
+add(5,'기호','cmd','[혼자해보기] test.txt (현재 rw-------) 소유자의 쓰기 권한을 제거','chmod u-w test.txt',{ex:'결과 r--------'});
+add(5,'기호','cmd','[혼자해보기] test.txt (현재 r--------) 소유자의 읽기 권한을 제거','chmod u-r test.txt',{ex:'결과 ---------'});
+add(5,'기호','cmd','[혼자해보기] test.txt (현재 ---------) 소유자에게는 읽기와 쓰기, 그룹과 기타 사용자에게는 읽기 권한을 한 번에 부여','chmod u+rw,go+r test.txt',{alt:['chmod u+wr,go+r test.txt','chmod u+rw,og+r test.txt','chmod go+r,u+rw test.txt','chmod a+r,u+w test.txt','chmod u=rw,go=r test.txt'],ex:'결과 rw-r--r--'});
+add(5,'기호','cmd','[답안 15] exmod.txt 를 rwxr-xr-x → r-x------ 로 — 기호 모드','chmod u-w,go-rx exmod.txt',{alt:['chmod u-w,og-rx exmod.txt','chmod go-rx,u-w exmod.txt','chmod u-w,go-xr exmod.txt']});
+add(5,'기호','cmd','[답안 15] exmod.txt 를 rw-r--r-- → r--r--r-- 로 — 기호 모드','chmod u-w exmod.txt');
+add(5,'기호','cmd','[답안 02] test.txt (현재 r--r--r--) 사용자와 그룹에 쓰기 권한을 주고, 기타 사용자는 아무 권한도 없게 — 기호 모드','chmod ug+w,o-r test.txt',{alt:['chmod gu+w,o-r test.txt','chmod o-r,ug+w test.txt','chmod u+w,g+w,o-r test.txt'],ex:'a+w, ugo+w 는 기타에도 쓰기를 줘서 틀림'});
+// 따라해보기 · 혼자해보기 숫자 모드
+add(5,'숫자','cmd','[답안 01] test.txt (현재 r--r--r--) 사용자와 그룹에 실행 권한을 부여 — 숫자 모드','chmod 554 test.txt',{ex:'r-xr-xr-- = 554 · 객관식 함정: chmod 664 는 실행이 아니라 쓰기를 줌'});
+add(5,'숫자','cmd','[답안 03] test.txt — 소유자만 읽을 수 있고 그룹 · 기타는 아무 권한 없게 — 숫자 모드','chmod 400 test.txt');
+add(5,'숫자','cmd','test.txt (현재 r--rwxr--) 기타 사용자에게 실행 권한을 부여 — 숫자 모드','chmod 475 test.txt',{ex:'r--rwxr-x → 475'});
+add(5,'숫자','cmd','test.txt (현재 r--rwxr-x) 그룹과 기타 사용자의 실행 권한을 제거 — 숫자 모드','chmod 464 test.txt',{ex:'r--rw-r-- → 464'});
+add(5,'숫자','cmd','test.txt (현재 r--rw-r--) 모두에게 실행 권한을 부여 — 숫자 모드','chmod 575 test.txt',{ex:'r-xrwxr-x → 575'});
+add(5,'숫자','cmd','test.txt (현재 r-xrwxr-x) 소유자에게 쓰기를 주고 그룹의 쓰기는 제거 — 숫자 모드','chmod 755 test.txt',{ex:'rwxr-xr-x → 755'});
+add(5,'숫자','cmd','test.txt (현재 rwxr-xr-x) 소유자 권한만 남기고 나머지 사용자의 권한은 모두 제거 — 숫자 모드','chmod 700 test.txt',{ex:'rwx------ → 700'});
+add(5,'숫자','cmd','[혼자해보기] test.txt (현재 rwx------) 소유자의 권한을 읽기와 쓰기로 변경','chmod 600 test.txt',{ex:'rw------- → 600'});
+add(5,'숫자','cmd','[혼자해보기] test.txt (현재 rw-------) 그룹과 기타 사용자도 읽고 쓰기가 가능하도록','chmod 666 test.txt',{ex:'rw-rw-rw- → 666'});
+add(5,'숫자','cmd','[혼자해보기] test.txt (현재 rw-rw-rw-) 기타 사용자의 쓰기 권한을 제거','chmod 664 test.txt',{ex:'rw-rw-r-- → 664'});
+add(5,'숫자','cmd','[혼자해보기] test.txt (현재 rw-rw-r--) 그룹의 쓰기 권한을 제거','chmod 644 test.txt',{ex:'rw-r--r-- → 644'});
+add(5,'숫자','cmd','[혼자해보기] test.txt (현재 rw-r--r--) 소유자의 읽기 권한만 남겨 놓고 모든 권한을 제거','chmod 400 test.txt',{ex:'r-------- → 400'});
+add(5,'숫자','cmd','[혼자해보기] test.txt (현재 r--------) 파일의 모든 권한을 제거','chmod 000 test.txt',{alt:['chmod 0 test.txt','chmod 0000 test.txt'],ex:'--------- → 000'});
+add(5,'숫자','cmd','[답안 15] exmod.txt 를 rw------- → rw-rw-rw- 로 — 숫자 모드','chmod 666 exmod.txt');
+add(5,'숫자','cmd','[답안 15] exmod.txt 를 r--r--r-- → r-xr-xr-x 로 — 숫자 모드','chmod 555 exmod.txt');
+// umask
+add(5,'umask','cmd','기본 접근 권한(마스크 값)을 확인하는 명령은?','umask',{ex:'인자 없이 umask 만 치면 현재 마스크 값 출력'});
+add(5,'umask','say','마스크 값이란?','파일이나 디렉터리를 만들 때 부여하지 않을 권한을 지정해 놓은 값');
+add(5,'umask','say','umask 로 권한을 계산하는 법은?','파일은 rw-rw-rw-(666), 디렉터리는 rwxrwxrwx(777)에서 마스크에 켜진 권한을 끈다.\n예: 022 → 파일 644, 디렉터리 755',{ex:'파일은 처음부터 실행 권한이 없다'});
+add(5,'umask','say','umask 022 를 기호로 쓰면? 무슨 뜻?','----w--w-\n그룹과 기타 사용자에게 쓰기 권한을 주지 않겠다는 뜻');
+add(5,'umask','say','[답안 04] umask 가 022 일 때 a.txt 파일과 linux 디렉터리의 권한은?','파일 644 (rw-r--r--)\n디렉터리 755 (rwxr-xr-x)');
+add(5,'umask','say','[답안 16] 마스크 값이 007 일 때 새 파일과 디렉터리의 권한은?','파일 rw-rw---- (660)\n디렉터리 rwxrwx--- (770)');
+add(5,'umask','cmd','[답안 17] 마스크 값을 007 로 바꾸는 명령은?','umask 007');
+add(5,'umask','cmd','[답안 06] 기본 접근 권한을 설정하는 명령은? (gmask / amask / omask / umask)','umask');
+add(5,'umask','cmd','[혼자해보기] 그룹에는 읽기와 쓰기 권한을 주고 기타 사용자에게는 아무 권한도 없도록 마스크 값 변경','umask 007',{ex:'파일 660, 디렉터리 770'});
+add(5,'umask','cmd','[혼자해보기] mask2.txt 파일과 tmp 디렉터리를 만드는 명령 (두 줄)',['touch mask2.txt','mkdir tmp'],{ex:'umask 007 이면 mask2.txt 는 rw-rw----, tmp 는 rwxrwx---'});
+add(5,'umask','cmd','[혼자해보기] 기본 접근 권한을 원래의 마스크 값(002)으로 변경','umask 002');
+// 특수 접근 권한
+add(5,'특수','say','특수 접근 권한 세 가지와 맨 앞자리 숫자는?','SetUID = 4\nSetGID = 2\n스티키 비트 = 1\n(맨 앞자리 0 이면 일반 권한)',{ex:'접근 권한은 원래 4자리, 생략된 맨 앞자리가 특수 권한'});
+add(5,'특수','say','[답안 07] 특수 접근 권한이 아닌 것은? (SetUser / SetUID / SetGID / 스티키 비트)','SetUser');
+add(5,'특수','say','SetUID 의 뜻은?','파일이 실행되는 동안, 실행한 사용자가 아니라 파일 소유자의 권한으로 실행된다.\n소유자 실행 자리에 s 표시');
+add(5,'특수','say','SetGID 의 뜻은?','파일이 실행되는 동안 파일 소유 그룹의 권한으로 실행된다.\n그룹 실행 자리에 s 표시 (예: 2755)');
+add(5,'특수','say','[답안 19] 스티키 비트란?','디렉터리에 설정한다. 누구나 파일을 만들 수 있지만, 파일은 만든 계정이 소유자가 되고 다른 사용자가 만든 파일은 삭제할 수 없다.\n대표: /tmp · 기타 실행 자리에 t');
+add(5,'특수','say','일반 사용자가 passwd 로 자기 암호를 바꿀 수 있는 이유는?','passwd 에 SetUID 가 설정돼 있어 소유자인 root 권한으로 실행된다.\n그래서 root 만 수정할 수 있는 /etc/shadow 를 바꿀 수 있다.');
+add(5,'특수','say','[답안 18] 권한이 rwSr--r-- 이다. 대문자 S 의 뜻은?','실행 권한이 없는 파일에 SetUID 를 설정하면 대문자 S 로 표시된다');
+add(5,'특수','say','[답안 20] SetUID 가 설정된 명령의 예 세 개','passwd, su, mount\n(그 밖에 gpasswd, chage, crontab, newgrp, umount)');
+add(5,'특수','cmd','set.exe (현재 rwxr-xr-x) 에 SetUID 를 설정 — 숫자 모드','chmod 4755 set.exe',{alt:['chmod u+s set.exe'],ex:'결과 rwsr-xr-x'});
+add(5,'특수','cmd','set.exe (현재 rwxr-xr-x) 에 SetGID 를 설정 — 숫자 모드','chmod 2755 set.exe',{alt:['chmod g+s set.exe'],ex:'결과 rwxr-sr-x'});
+add(5,'특수','cmd','temp 디렉터리 (현재 rwxrwxrwx) 에 스티키 비트를 설정 — 숫자 모드','chmod 1777 temp',{alt:['chmod o+t temp','chmod +t temp'],ex:'결과 rwxrwxrwt'});
+
+/* ───────────── 6장 프로세스 (작업 예약 제외) ───────────── */
+add(6,'개념','say','프로세스란?','현재 시스템에서 실행 중인 프로그램');
+add(6,'개념','say','PID 와 PPID 는?','PID: 각 프로세스가 가진 고유한 번호\nPPID: 부모 프로세스의 PID');
+add(6,'개념','say','부모 프로세스가 없는 두 프로세스는?','systemd, kthreadd (부팅할 때 스케줄러가 실행)');
+add(6,'개념','say','프로세스의 부모-자식 관계란?','부모 프로세스는 필요에 따라 자식 프로세스를 만들고, 자식은 할 일이 끝나면 부모에게 결과를 돌려주고 종료한다');
+add(6,'개념','say','[답안 08] 일반 프로세스와 데몬 프로세스의 차이는?','일반: 사용자가 실행했다가 실행이 끝나면 종료하는 프로세스\n데몬: 리눅스 커널에 의해 실행되고 특정 서비스를 제공하기 위해 존재. 대부분 대기하다가 서비스 요청이 오면 실행');
+add(6,'개념','say','고아 프로세스란?','자식 프로세스가 아직 실행 중인데 부모가 먼저 종료된 것.\n1번 프로세스가 새 부모가 되어 종료를 돕는다');
+add(6,'개념','say','좀비 프로세스란?','자식 프로세스가 종료했는데도 프로세스 테이블에 남아 있는 것 (defunct 로 표시).\n늘어나면 테이블이 모자라 일반 프로세스가 실행 안 될 수 있다');
+add(6,'개념','say','[답안 09] 다음 ps -f 결과의 부모-자식 관계는?','15701 → 15710(-bash) → 15721(sh) → 15761(vi /etc/hosts)\nPPID 가 부모의 PID',{ctx:'UID   PID   PPID  CMD\nuser1 15761 15721 vi /etc/hosts\nuser1 15721 15710 sh\nuser1 15710 15701 -bash'});
+add(6,'ps','say','ps 옵션의 세 가지 형식은?','유닉스(SVR4): 붙임표로 시작, 묶어 씀 (-ef)\nBSD: 붙임표 없이 묶어 씀 (aux)\nGNU: 붙임표 두 개 (--pid)');
+add(6,'ps','cmd','현재 셸 · 터미널에서 실행한 프로세스 목록을 보는 명령은?','ps');
+add(6,'ps','cmd','[답안 01] PPID, 시작 시간 등 프로세스의 상세 정보를 출력 (PPID 확인)','ps -f');
+add(6,'ps','cmd','터미널에서 실행한 프로세스의 정보를 출력 (BSD 옵션)','ps a');
+add(6,'ps','cmd','터미널에서 실행한 프로세스의 CPU · 메모리 사용량 등 상세 정보 (BSD 옵션)','ps au',{alt:['ps ua']});
+add(6,'ps','cmd','시스템에서 실행 중인 모든 프로세스 출력 (유닉스 옵션)','ps -e');
+add(6,'ps','cmd','모든 프로세스의 자세한 정보 출력 (유닉스 옵션)','ps -ef',{alt:['ps -fe','ps -e -f']});
+add(6,'ps','cmd','모든 프로세스 출력 (BSD 옵션)','ps ax',{alt:['ps xa']});
+add(6,'ps','cmd','모든 프로세스의 자세한 정보 출력 (BSD 옵션)','ps aux');
+add(6,'ps','say','ps -e 결과에서 TTY 가 ? 인 프로세스는?','대부분 데몬 — 시스템이 실행한 프로세스');
+add(6,'ps','cmd','user1 사용자의 프로세스 목록','ps -u user1');
+add(6,'ps','cmd','user1 사용자의 프로세스 상세 정보','ps -fu user1',{alt:['ps -f -u user1','ps -u user1 -f']});
+add(6,'ps','cmd','[답안 10] guest 사용자가 실행한 프로세스를 모두 찾는 명령','ps -fu guest',{alt:['ps -ef | grep guest','ps -u guest','ps -f -u guest']});
+add(6,'ps','say','[답안 02] han1 프로세스 정보 확인으로 옳지 않은 것은?\nps -u han1 / ps -fu han1 / ps -p $(pgrep -u han1) / ps -pu han1','ps -pu han1');
+add(6,'ps','cmd','PID 가 2394 인 프로세스의 정보만 출력','ps -p 2394');
+add(6,'ps','cmd','ps 와 grep 을 연결해 bash 프로세스 정보를 검색','ps -ef | grep bash',{alt:['ps aux | grep bash']});
+add(6,'ps','cmd','터미널 pts/1 에서 실행한 프로세스의 상세 정보','ps -ft pts/1',{alt:['ps -f -t pts/1']});
+add(6,'pgrep','cmd','이름이 정확히 man 인 프로세스의 PID 를 찾기','pgrep -x man');
+add(6,'pgrep','cmd','pgrep 으로 bash 프로세스의 PID 와 명령 이름을 함께 출력','pgrep -l bash');
+add(6,'pgrep','cmd','pgrep 으로 user1 사용자의 프로세스 PID 찾기','pgrep -u user1');
+add(6,'pgrep','cmd','pgrep 으로 찾은 man 프로세스들의 상세 정보를 ps 로 출력','ps -fp $(pgrep -x man)',{ex:'pgrep -l 은 PID 와 이름만 → 자세히 보려면 ps 와 연결'});
+add(6,'kill','say','시그널이란?','프로세스에 무언가 발생했음을 알리는 간단한 메시지');
+add(6,'kill','cmd','지원하는 시그널 목록을 보는 명령은?','kill -l');
+add(6,'kill','say','주로 쓰는 시그널 번호와 이름','1 SIGHUP: 터미널 연결 끊김\n2 SIGINT: 인터럽트 (Ctrl+C)\n3 SIGQUIT: 종료 (Ctrl+\\)\n9 SIGKILL: 강제 종료\n15 SIGTERM: 종료 (kill 기본값)\n18 SIGCONT: 정지된 프로세스 다시 실행\n20 SIGTSTP: 일시 정지 (Ctrl+Z)');
+add(6,'kill','cmd','kill 명령이 기본으로 보내는 시그널 번호는?','15',{ex:'SIGTERM'});
+add(6,'kill','cmd','강제 종료 시그널의 번호는?','9',{ex:'SIGKILL'});
+add(6,'kill','cmd','Ctrl+C 가 보내는 시그널 번호는?','2',{ex:'SIGINT'});
+add(6,'kill','cmd','Ctrl+Z 가 보내는 시그널 번호는?','20',{ex:'SIGTSTP'});
+add(6,'kill','cmd','PID 가 2447 인 프로세스를 종료','kill 2447');
+add(6,'kill','cmd','[답안 11] PID 5000 이 kill 5000 으로 종료되지 않는다. 강제로 종료하려면?','kill -9 5000',{alt:['kill -KILL 5000','kill -SIGKILL 5000','kill -s 9 5000']});
+add(6,'kill','cmd','이름으로 man 프로세스를 모두 종료 (pkill)','pkill man');
+add(6,'kill','cmd','이름으로 sh 프로세스를 모두 종료 (killall)','killall sh');
+add(6,'kill','say','[답안 13] kill 보다 pkill 이 더 편리한 경우는?','명령 이름으로 종료하므로, 같은 명령이 여러 개 실행 중일 때 한 번에 모두 종료할 수 있다');
+add(6,'kill','say','killall 명령이란?','pkill 처럼 명령 이름(CMD)으로 프로세스를 찾아 종료한다. 그 이름의 모든 프로세스를 한 번에 종료 (해당 프로세스를 소유하고 있어야 함)');
+add(6,'kill','cmd','[혼자해보기] cron 프로세스를 사용자 ID 와 터미널 번호가 보이도록 검색','ps -ef | grep cron',{alt:['ps -fp $(pgrep -x cron)','ps -fp $(pgrep cron)','ps aux | grep cron']});
+add(6,'kill','say','[혼자해보기] 일반 사용자가 UID 가 root 인 cron 프로세스를 kill, kill -9 로 종료하려 했다. 종료되지 않는 이유는?','그 프로세스의 소유자가 root 라서 일반 사용자에게는 종료할 권한이 없다 (Operation not permitted)');
+add(6,'top','cmd','현재 실행 중인 프로세스의 정보를 주기적으로 출력하는 명령','top');
+add(6,'top','say','[답안 12] 주기적으로 프로세스 상태를 살펴보는 방법은?','top 명령, 또는 그놈(GNOME)의 시스템 정보(시스템 모니터)');
+add(6,'작업','say','포그라운드 프로세스와 백그라운드 프로세스의 차이는?','포그라운드: 명령 결과가 출력될 때까지 기다려야 한다\n백그라운드: 처리가 끝나는 것과 관계없이 곧바로 프롬프트가 나와 다른 작업을 계속할 수 있다');
+add(6,'작업','cmd','[답안 06] 명령을 백그라운드로 실행하려고 명령 뒤에 붙이는 특수 문자는?','&');
+add(6,'작업','cmd','find / -name passwd 의 결과와 오류 메시지를 pw.dat 에 저장하면서 백그라운드로 실행','find / -name passwd > pw.dat 2>&1 &',{ex:'백그라운드는 주로 출력 · 오류 방향을 파일로 바꿔서 실행'});
+add(6,'작업','cmd','sleep 100 을 백그라운드로 실행','sleep 100 &');
+add(6,'작업','say','작업 제어의 세 가지는?','작업 전환 (포그라운드 ↔ 백그라운드)\n작업 일시 중지\n작업 종료');
+add(6,'작업','cmd','작업 목록을 보는 명령은?','jobs');
+add(6,'작업','say','jobs 결과의 + 와 - 표시는?','+ : 가장 최근 작업 (fg · bg 의 기본 대상)\n- : 그 바로 전 작업');
+add(6,'작업','cmd','실행 중인 포그라운드 작업을 일시 정지하는 키는?','Ctrl+Z',{key:true,ex:'정지되면 [1]+ 멈춤 (Stopped)'});
+add(6,'작업','cmd','포그라운드 작업을 종료하는 키는?','Ctrl+C',{key:true});
+add(6,'작업','say','[답안 14] 실행 중인 find / -name test (포그라운드) 를 백그라운드로 전환하는 방법은?','Ctrl+Z 로 일시 정지한 뒤 bg 명령으로 백그라운드로 전환');
+add(6,'작업','cmd','일시 정지된 1번 작업을 백그라운드에서 다시 실행','bg %1',{alt:['bg']});
+add(6,'작업','cmd','[답안 03] jobs 의 [2]번 작업을 포그라운드로 전환','fg %2',{ex:'객관식 함정: fg $2, fg #2 는 틀림'});
+add(6,'작업','cmd','[답안 15] jobs 에 [1]+ sleep 100 만 있다. 포그라운드로 전환','fg',{alt:['fg %1']});
+add(6,'작업','cmd','[답안 16] jobs 의 3번 작업을 종료','kill %3',{ex:'백그라운드 작업은 kill PID 또는 kill %작업번호'});
+add(6,'작업','cmd','[따라해보기] vi hosts 를 Ctrl+Z 로 멈춘 뒤 다시 vi 로 복구','fg',{alt:['fg %1']});
+add(6,'작업','cmd','vi 에서 저장하지 않고 종료','q!',{alt:[':q!'],key:true});
+add(6,'작업','cmd','[혼자해보기] sleep 명령 두 개(100초, 200초)를 백그라운드로 실행 (두 줄)',['sleep 100 &','sleep 200 &']);
+add(6,'작업','cmd','[혼자해보기] 백그라운드로 실행 중인 sleep 중 1번 작업을 종료','kill %1');
+add(6,'작업','cmd','[혼자해보기] 남은 2번 백그라운드 작업을 포그라운드로 전환','fg %2',{alt:['fg']});
+add(6,'작업','cmd','[답안 17] 로그아웃한 뒤에도 find / -name test 가 계속 실행되게 하는 명령','nohup find / -name test &');
+add(6,'작업','say','nohup 으로 실행하면 결과는 어디에 저장되나?','nohup.out 파일. 출력 방향을 바꾸면 nohup.out 을 만들지 않고 지정한 파일에 저장');
+add(6,'작업','cmd','nohup 으로 find / -name passwd 를 실행하며 결과와 오류를 pw.dat 에 저장','nohup find / -name passwd > pw.dat 2>&1 &');
+
+/* ───────────── 10장 사용자 관리 ───────────── */
+add(10,'파일','cmd','사용자 계정 정보가 저장된 기본 파일은?','/etc/passwd');
+add(10,'파일','say','/etc/passwd 한 줄의 일곱 항목 (순서대로)','로그인 ID : x : UID : GID : 설명 : 홈 디렉터리 : 로그인 셸\n쌍점(:)으로 구분');
+add(10,'파일','say','/etc/passwd 의 두 번째 항목 x 는?','초기 유닉스에서 암호를 저장하던 자리. 지금 암호는 /etc/shadow 에 따로 보관');
+add(10,'파일','say','[답안 08] UID 를 설명하시오','사용자 ID 번호로 시스템이 사용자를 구별하는 번호.\n0~999번과 65534번은 시스템 사용자용으로 예약 (0 root, 1 daemon, 2 bin).\n일반 사용자는 1000번부터 할당');
+add(10,'파일','cmd','root 의 UID 는?','0');
+add(10,'파일','cmd','일반 사용자의 UID 는 몇 번부터 할당되나?','1000');
+add(10,'파일','say','로그인 ID 가 달라도 UID 가 같으면?','리눅스는 같은 사용자로 판단한다 → UID 가 중복되지 않게 주의');
+add(10,'파일','cmd','우분투의 기본 로그인 셸 (절대 경로)','/bin/bash');
+add(10,'파일','say','[답안 09] 암호를 /etc/shadow 에 따로 저장하는 이유는?','초기 유닉스는 암호도 /etc/passwd 에 저장했지만 해킹 위험이 커져서 /etc/shadow 에 따로 저장한다 (root 만 볼 수 있음)');
+add(10,'파일','say','/etc/shadow 의 아홉 항목 (순서대로)','로그인 ID : 암호 : 최종 변경일 : MIN : MAX : WARNING : INACTIVE : EXPIRE : Flag');
+add(10,'파일','say','/etc/shadow 의 최종 변경일은 무엇을 기준으로 기록하나?','1970년 1월 1일부터 지난 날 수');
+add(10,'에이징','say','패스워드 에이징의 MIN 이란?','암호를 변경한 뒤 사용해야 하는 최소 기간');
+add(10,'에이징','say','패스워드 에이징의 MAX 란?','암호를 사용할 수 있는 최대 기간');
+add(10,'에이징','say','패스워드 에이징의 WARNING 이란?','암호가 만료되기 전에 경고를 시작하는 날 수');
+add(10,'에이징','say','패스워드 에이징의 INACTIVE 란?','암호가 만료된 뒤에도 로그인이 가능한 날 수');
+add(10,'에이징','say','패스워드 에이징의 EXPIRE 란?','사용자 계정이 만료되는 날');
+add(10,'에이징','say','[답안 11] 패스워드 에이징 정보란 무엇이며 어느 파일에 저장되나?','암호의 유효 기간에 대한 정보, /etc/shadow');
+add(10,'파일','say','[답안 10] /etc/login.defs 의 용도는?','사용자 계정의 설정과 관련된 기본값을 정의한 파일');
+add(10,'파일','say','/etc/group 의 네 항목 (순서대로)','그룹 이름 : x(그룹 암호) : GID : 그룹 멤버 (쉼표로 구분)');
+add(10,'파일','cmd','[답안 12] 그룹의 GID 를 확인할 수 있는 파일은?','/etc/group');
+add(10,'파일','cmd','[답안 13] 사용자의 기본 그룹을 확인할 수 있는 파일은?','/etc/passwd',{ex:'passwd 의 GID 가 기본 그룹, 2차 그룹은 /etc/group'});
+add(10,'파일','cmd','사용자의 2차 그룹이 기록되는 파일은?','/etc/group');
+add(10,'파일','cmd','그룹 암호가 저장되는 파일은?','/etc/gshadow');
+add(10,'파일','say','/etc/gshadow 의 네 항목','그룹 이름 : 그룹 암호 : 관리자 : 그룹 멤버\n(원래 유닉스엔 없고 리눅스가 만든 파일)');
+// useradd
+add(10,'useradd','say','useradd 의 주요 옵션','-u UID   -o UID 중복 허용\n-g 기본 그룹   -G 2차 그룹\n-d 홈 디렉터리   -m 홈 디렉터리 생성\n-s 로그인 셸   -c 설명\n-e EXPIRE   -f INACTIVE\n-D 기본값 출력   -k skel 디렉터리 지정');
+add(10,'useradd','cmd','옵션 없이 user1 계정 생성 (useradd)','useradd user1');
+add(10,'useradd','cmd','user3 계정의 암호를 설정','passwd user3');
+add(10,'useradd','cmd','useradd 의 기본 설정값을 확인','useradd -D');
+add(10,'useradd','cmd','useradd 기본 설정 항목이 저장된 파일','/etc/default/useradd');
+add(10,'useradd','say','useradd -D 의 INACTIVE 가 -1 / 0 이면?','-1: INACTIVE 기능 비활성\n0: 암호가 만료되자마자 계정이 잠김');
+add(10,'useradd','say','[답안 21] /etc/skel 디렉터리의 용도는?','사용자 계정을 만들 때 홈 디렉터리에 공통으로 배포할 파일을 넣어 두면 계정 생성 시 자동으로 복사된다');
+add(10,'useradd','cmd','user3 계정을 로그인 셸 본 셸, UID 2000, GID 1000, 2차 그룹 3 으로 만들고 홈 디렉터리 생성','useradd -u 2000 -g 1000 -G 3 -s /bin/sh -m user3',{ex:'옵션 순서는 상관없음'});
+add(10,'useradd','cmd','[답안 05] han01 을 로그인 셸 본 셸로 지정해 생성','useradd -s /bin/sh han01',{ex:'객관식 함정: -b 아님, sh 만 쓰면 안 되고 /bin/sh'});
+add(10,'useradd','cmd','[답안 14] 다음 계정 생성',('useradd -m -d /home/hong01 -u 3500 -G 1000 -s /bin/bash -c "Ch9-Ex6" -e 2026-12-31 -f 5 hong01'),{ctx:'로그인 ID: hong01\nUID: 3500\n2차 그룹: 1000\n홈: /home/hong01\n셸: /bin/bash\n설명: Ch9-Ex6\nEXPIRE: 2026-12-31\nINACTIVE: 5일',alt:['useradd -d /home/hong01 -u 3500 -G 1000 -s /bin/bash -c "Ch9-Ex6" -e 2026-12-31 -f 5 hong01'],ex:'답안지는 -e 2018-12-31 (그 해 기준). EXPIRE = -e, INACTIVE = -f'});
+add(10,'useradd','cmd','[연습] test01: 본 셸, UID 2100, 2차 그룹 3, 설명 "test01 user" (useradd, 홈 생성)','useradd -s /bin/sh -u 2100 -G 3 -c "test01 user" -m test01',{alt:['useradd -s /bin/sh -u 2100 -G 3 -c "test01 user" test01']});
+add(10,'useradd','cmd','[연습] test02: 배시 셸, UID 2200, 2차 그룹 4, 설명 "test02 user" (useradd, 홈 생성)','useradd -s /bin/bash -u 2200 -G 4 -c "test02 user" -m test02',{alt:['useradd -s /bin/bash -u 2200 -G 4 -c "test02 user" test02']});
+add(10,'useradd','cmd','[혼자해보기] han01: 본 셸, UID 1500, 2차 그룹 1000, 설명 "han01 user" (useradd, 홈 생성)','useradd -s /bin/sh -u 1500 -G 1000 -c "han01 user" -m han01',{alt:['useradd -s /bin/sh -u 1500 -G 1000 -c "han01 user" han01']});
+add(10,'useradd','cmd','[혼자해보기] 만든 han01 계정을 /etc/passwd 에서 확인','grep han01 /etc/passwd',{alt:['tail /etc/passwd','tail -2 /etc/passwd','tail -1 /etc/passwd','cat /etc/passwd']});
+add(10,'adduser','say','adduser 의 주요 옵션','--uid UID   --gid GID\n--shell 로그인 셸   --home 홈 디렉터리\n--gecos 설명\n(붙임표 두 개)');
+add(10,'adduser','cmd','옵션 없이 user4 계정 생성 (adduser)','adduser user4');
+add(10,'adduser','cmd','[답안 02] adduser 로 han01 을 UID 1010 으로 생성','adduser --uid 1010 han01',{ex:'객관식 함정: -u, -uid 는 틀림 → --uid'});
+add(10,'adduser','cmd','UID 를 2001 로 설정해 user5 계정 생성 (adduser)','adduser --uid 2001 user5');
+add(10,'adduser','cmd','[연습] test03: 배시 셸, UID 2300, 설명 "test03 user" (adduser)','adduser --uid 2300 --shell /bin/bash --gecos "test03 user" test03');
+// usermod
+add(10,'usermod','say','usermod 로 바꿀 수 있는 것은?','UID, GID, 홈 디렉터리, 기본 셸, 설명, 로그인 ID 등 계정 정보 전부 + 패스워드 에이징의 INACTIVE, EXPIRE');
+add(10,'usermod','cmd','user3 의 UID 를 1003 으로 변경','usermod -u 1003 user3');
+add(10,'usermod','cmd','user3 의 UID 를 user2 의 UID 인 1001 로 중복 지정','usermod -u 1001 -o user3',{ex:'-o 가 중복 허용'});
+add(10,'usermod','cmd','user4 의 홈 디렉터리를 /home/user41 로 변경','usermod -d /home/user41 user4',{ex:'디렉터리가 자동으로 생기지 않음 → 따로 만들고 파일 옮기기'});
+add(10,'usermod','cmd','user4 의 로그인 ID 를 user44 로 변경','usermod -l user44 user4',{ex:'-l 새이름 옛이름 순서'});
+add(10,'usermod','cmd','[답안 15] hong01 의 UID 를 4500 으로 변경','usermod -u 4500 hong01');
+add(10,'usermod','cmd','[답안 16] hong01 의 로그인 ID 를 hong11 로 변경','usermod -l hong11 hong01');
+add(10,'usermod','cmd','[혼자해보기] han01 의 이름을 han11 로, han02 의 UID 를 1600 으로 수정 (두 줄)',['usermod -l han11 han01','usermod -u 1600 han02']);
+add(10,'usermod','cmd','han01 의 로그인 셸을 /bin/bash 로 변경','usermod -s /bin/bash han01');
+// 패스워드 에이징 명령
+add(10,'에이징','say','패스워드 에이징을 설정할 수 있는 명령 네 개','useradd, usermod, passwd, chage');
+add(10,'에이징','say','passwd 의 패스워드 에이징 옵션','-n MIN   -x MAX   -w WARNING   -i INACTIVE');
+add(10,'에이징','say','chage 의 옵션','-m MIN   -M MAX   -W WARNING\n-I INACTIVE   -E EXPIRE\n-l 에이징 정보 확인');
+add(10,'에이징','say','[답안 20] INACTIVE, EXPIRE 를 설정하는 명령','INACTIVE: chage -I, usermod -f, useradd -f\nEXPIRE: chage -E, usermod -e, useradd -e');
+add(10,'에이징','cmd','[답안 06] han01 의 암호 최대 사용 기간을 200일로 (chage)','chage -M 200 han01',{ex:'객관식 함정: chage -m 은 MIN'});
+add(10,'에이징','cmd','[답안 17] hong11 의 MAX 를 30일, MIN 을 3일로 (chage 한 줄)','chage -M 30 -m 3 hong11',{alt:['passwd -x 30 -n 3 hong11',['chage -M 30 hong11','chage -m 3 hong11'],['passwd -x 30 hong11','passwd -n 3 hong11']]});
+add(10,'에이징','cmd','[연습] test01 의 패스워드 에이징을 chage 한 줄로',('chage -m 4 -M 200 -W 10 -I 5 -E 2018-12-31 test01'),{ctx:'MIN 4 · MAX 200 · WARNING 10 · INACTIVE 5 · EXPIRE 2018-12-31'});
+add(10,'에이징','cmd','[혼자해보기] usermod, passwd 로 han02 의 패스워드 에이징 설정 (두 줄)',['passwd -n 3 -x 150 -w 5 han02','usermod -f 7 -e 2018-10-31 han02'],{ctx:'MIN 3 · MAX 150 · WARNING 5 · INACTIVE 7 · EXPIRE 2018-10-31',alt:[['passwd -n 3 -x 150 -w 5 -i 7 han02','usermod -e 2018-10-31 han02']],ex:'passwd: -n -x -w (-i) / usermod: -f INACTIVE, -e EXPIRE'});
+add(10,'에이징','cmd','[혼자해보기] chage 로 han02 의 패스워드 에이징 정보 확인','chage -l han02');
+// 삭제
+add(10,'userdel','cmd','user44 계정만 삭제 (홈 디렉터리는 남김)','userdel user44');
+add(10,'userdel','cmd','user3 계정을 홈 디렉터리와 함께 삭제','userdel -r user3');
+add(10,'userdel','say','[답안 18] userdel 에 -r 옵션이 있을 때와 없을 때의 차이는?','-r 이 있으면 사용자 계정의 홈 디렉터리도 함께 삭제한다');
+add(10,'userdel','cmd','[혼자해보기] han11, han02 계정을 홈 디렉터리까지 모두 삭제 (두 줄)',['userdel -r han11','userdel -r han02']);
+add(10,'userdel','cmd','홈 디렉터리 밖에 있는 UID 2001 소유 파일을 / 에서 검색','find / -user 2001');
+// 그룹
+add(10,'그룹','cmd','옵션 없이 gtest01 그룹 생성','groupadd gtest01',{ex:'옵션이 없으면 GID 는 마지막 번호의 다음 번호'});
+add(10,'그룹','cmd','GID 를 2301 로 지정해 gtest02 그룹 생성','groupadd -g 2301 gtest02');
+add(10,'그룹','cmd','gtest03 그룹을 이미 있는 GID 2301 로 중복 지정해 생성','groupadd -g 2301 -o gtest03');
+add(10,'그룹','cmd','addgroup 으로 GID 를 2310 으로 지정해 gtest04 생성','addgroup --gid 2310 gtest04');
+add(10,'그룹','say','addgroup 을 옵션 없이 쓰면 GID 는?','/etc/adduser.conf 의 시작 GID(FIRST_GID=1000)를 기준으로 마지막 번호의 다음 번호');
+add(10,'그룹','cmd','gtest01 그룹의 GID 를 2500 으로 변경','groupmod -g 2500 gtest01');
+add(10,'그룹','cmd','gtest01 그룹의 이름을 gtest11 로 변경','groupmod -n gtest11 gtest01',{ex:'-n 새이름 옛이름 순서'});
+add(10,'그룹','cmd','gtest05 그룹 삭제','groupdel gtest05');
+add(10,'그룹','say','gpasswd 명령의 용도','그룹에 멤버 추가 · 삭제, 그룹 암호 설정 · 제거');
+add(10,'그룹','cmd','gtest11 그룹에 test01 사용자를 추가','gpasswd -a test01 gtest11');
+add(10,'그룹','cmd','gtest11 그룹에서 test33 사용자를 삭제','gpasswd -d test33 gtest11');
+add(10,'그룹','cmd','gtest11 그룹에 암호를 설정','gpasswd gtest11');
+add(10,'그룹','cmd','gtest11 그룹의 암호를 제거','gpasswd -r gtest11');
+add(10,'그룹','cmd','[답안 24] hong01 그룹에 사용자 user1 을 추가','gpasswd -a user1 hong01');
+add(10,'그룹','cmd','현재 소속 그룹을 gtest11 로 변경','newgrp gtest11');
+add(10,'그룹','say','[답안 23] 그룹 암호의 용도는?','newgrp 명령으로 자기가 속하지 않은 그룹으로 바꿀 때 그룹 암호를 알아야 한다');
+add(10,'그룹','say','newgrp 로 2차 그룹 / 속하지 않은 그룹으로 바꾸면?','2차 그룹: 그냥 바뀐다\n속하지 않은 그룹: 그룹 암호를 묻고, 맞게 입력해야 바뀐다');
+add(10,'그룹','say','[답안 01 · 19] uid 나 gid 의 중복(-o)을 허용하는 명령 / 허용하지 않는 명령','허용: useradd, usermod, groupadd, groupmod (-o 옵션)\n객관식 정답(아닌 것): userdel');
+// 그룹 연습 8단계
+add(10,'그룹연습','cmd','[그룹 연습 1] grp01, grp02 그룹 생성 (두 줄)',['groupadd grp01','groupadd grp02']);
+add(10,'그룹연습','cmd','[그룹 연습 1] 만든 그룹을 /etc/group 에서 확인','tail /etc/group',{alt:['tail -2 /etc/group','grep grp /etc/group','cat /etc/group']});
+add(10,'그룹연습','cmd','[그룹 연습 2] grp02 그룹의 GID 를 3100 으로 변경','groupmod -g 3100 grp02');
+add(10,'그룹연습','cmd','[그룹 연습 3] grp02 그룹의 이름을 grp22 로 변경','groupmod -n grp22 grp02');
+add(10,'그룹연습','cmd','[그룹 연습 4] grp01 에 user1 을, grp22 에 user2 를 추가 (두 줄)',['gpasswd -a user1 grp01','gpasswd -a user2 grp22']);
+add(10,'그룹연습','cmd','[그룹 연습 5] grp22 그룹에 암호(1234) 설정','gpasswd grp22',{ex:'명령 후 암호 1234 를 두 번 입력'});
+add(10,'그룹연습','cmd','[그룹 연습 6] user1 로 로그인한 상태에서 소속 그룹을 grp22 로 변경','newgrp grp22',{ex:'user1 은 grp22 멤버가 아니라 그룹 암호를 물어봄'});
+add(10,'그룹연습','cmd','[그룹 연습 7] user1 의 소속 그룹을 다시 user1 로 변경','newgrp user1',{alt:['exit']});
+add(10,'그룹연습','cmd','[그룹 연습 8] grp01, grp22 그룹 삭제 (두 줄)',['groupdel grp01','groupdel grp22']);
+// UID · EUID · 사용자 정보
+add(10,'EUID','say','UID(RUID) 와 EUID 의 차이','UID: 로그인할 때 사용한 계정의 UID\nEUID: 현재 명령을 수행하는 주체의 UID');
+add(10,'EUID','say','UID 를 출력하는 명령 / EUID 를 출력하는 명령','UID: who am i, who -m\nEUID: whoami, id');
+add(10,'EUID','say','[답안 07] whoami → han02, who am i → han01 일 때 UID 와 EUID 는?','UID: han01\nEUID: han02');
+add(10,'EUID','say','[답안 25] hong11(UID 4500) 로 로그인했다가 su user1(1000) 로 전환했다. UID 와 EUID 는?','처음: UID 4500, EUID 4500\nsu 이후: UID 4500, EUID 1000');
+add(10,'EUID','say','setuid 가 설정된 실행 파일을 실행하면 EUID 는?','실행 파일 소유자의 UID');
+add(10,'정보','cmd','로그인한 사용자 정보(이름, 단말기, 로그인 시간)를 보는 명령','who');
+add(10,'정보','cmd','who 결과에 각 항목의 제목을 붙여 출력','who -H');
+add(10,'정보','cmd','[답안 26] 현재 로그인한 사용자의 수와 계정 이름을 출력','who -q');
+add(10,'정보','cmd','시스템이 마지막으로 부팅한 날짜와 시간을 출력 (who)','who -b');
+add(10,'정보','cmd','현재 런레벨을 출력 (who)','who -r');
+add(10,'정보','say','w 명령은 who 와 무엇이 다른가?','who 의 출력에 더해 활동 정보, CPU 사용량, 시스템 로드 정보가 나온다');
+add(10,'정보','cmd','사용자 이름, 로그인 · 로그아웃 시간, 터미널 번호나 IP 를 출력하는 명령','last');
+add(10,'정보','cmd','현재 사용자가 속한 그룹을 출력','groups');
+add(10,'정보','cmd','user1 이 속한 그룹을 출력','groups user1');
+// su · sudo
+add(10,'sudo','say','su 와 sudo 의 차이','su: 다른 계정으로 전환 (root 로 바꾸면 모든 권한)\nsudo: 특정 작업만 root 권한으로 수행');
+add(10,'sudo','cmd','sudo 권한을 설정하는 파일','/etc/sudoers');
+add(10,'sudo','cmd','[답안 27] /etc/sudoers 에 hong11 이 userdel 을 sudo 로 실행할 수 있게 쓰는 줄','hong11 ALL=/sbin/userdel',{ex:'명령은 절대 경로, 여러 개면 쉼표로 구분'});
+add(10,'sudo','say','/etc/sudoers 에 명령을 적을 때 규칙','명령은 절대 경로로, 여러 개면 쉼표(,)로 구분\n예: user5 ALL=/usr/sbin/useradd,/usr/sbin/usermod');
+add(10,'sudo','say','sudo 사용 시 주의 사항','일반 사용자에게 모든 권한을 주면 위험하다. 그 계정 암호가 새면 root 암호가 샌 것과 같다');
+// passwd
+add(10,'passwd','cmd','[답안 03 · 22] han01 계정의 암호를 잠그기','passwd -l han01',{ex:'객관식 함정: -d 삭제, -u 해제, -x MAX'});
+add(10,'passwd','say','암호를 잠그면 /etc/shadow 에 어떻게 표시되나?','암호 맨 앞에 ! (!!) 가 붙는다');
+add(10,'passwd','cmd','han01 의 암호 잠금을 해제','passwd -u han01');
+add(10,'passwd','cmd','han01 의 암호를 삭제','passwd -d han01');
+// chown
+add(10,'chown','say','chown, chgrp 의 용도','chown: 파일 · 디렉터리의 소유자(와 그룹) 변경\nchgrp: 소유 그룹 변경');
+add(10,'chown','cmd','hosts 파일의 소유자를 user5 로 변경','chown user5 hosts');
+add(10,'chown','cmd','[답안 28] abc.txt 의 소유자를 user1 로, 소유 그룹을 han01 로 한 번에 변경','chown user1:han01 abc.txt');
+add(10,'chown','cmd','temp 디렉터리와 그 안의 파일까지 소유자 user5, 그룹 han01 로 한 번에 변경','chown -R user5:han01 temp');
+add(10,'chown','cmd','temp 디렉터리와 그 아래 파일까지 그룹을 user5 로 변경 (chgrp)','chgrp -R user5 temp');
+// 쿼터
+add(10,'쿼터','say','디스크 쿼터란? 설정하는 두 방법','디스크 사용량을 제한하는 것\n① 사용할 수 있는 파일 전체 용량으로\n② 사용할 수 있는 총 파일 수로');
+add(10,'쿼터','say','하드 리미트와 소프트 리미트','하드: 절대로 넘을 수 없는 최대치\n소프트: 일정 시간(그레이스) 안에는 넘을 수 있는 한계값');
+add(10,'쿼터','say','usrquota 와 grpquota, 설정하는 파일','usrquota: 사용자별 쿼터 제한 속성\ngrpquota: 그룹별 쿼터 제한 속성\n/etc/fstab 의 마운트 옵션(defaults 뒤 쉼표)에 추가');
+add(10,'쿼터','cmd','쿼터 데이터베이스 파일을 만드는 명령','quotacheck');
+add(10,'쿼터','say','사용자 / 그룹 쿼터 데이터베이스 파일 이름','aquota.user / aquota.group');
+add(10,'쿼터','say','쿼터 활성화 / 비활성화 명령','quotaon / quotaoff');
+add(10,'쿼터','cmd','[답안 04] han01 에게 디스크 쿼터를 할당','edquota -u han01',{ex:'객관식 함정: quotaon 은 활성화, quotacheck 는 DB 생성'});
+add(10,'쿼터','cmd','user1 의 쿼터 정보를 확인','quota user1',{alt:['quota -u user1']});
+add(10,'쿼터','cmd','[답안 29] hong11 의 쿼터를 qtest1 과 같게 설정 (복사)','edquota -p qtest1 hong11',{ex:'-p 원본 대상 순서'});
+add(10,'쿼터','cmd','쿼터 정보를 요약해서 출력하는 명령','repquota',{alt:['repquota -a','repquota /']});
+add(10,'쿼터','say','[답안 30] 쿼터 초과 메시지가 나오는 이유와 해결','계정에 설정된 쿼터를 넘겨 파일을 저장하려 했기 때문.\n홈 디렉터리의 불필요한 파일을 지워 공간을 확보하거나, 관리자에게 쿼터 조정을 요청');
+
+// ───── 5장 숫자 · 기호 변환 문제 (풀 때마다 새로 만듦) ─────
+const P = n => ['---','--x','-w-','-wx','r--','r-x','rw-','rwx'][n];
+const permStr = v => P((v >> 6) & 7) + P((v >> 3) & 7) + P(v & 7);
+const oct3 = v => v.toString(8).padStart(3, '0');
+const pick = a => a[Math.floor(Math.random() * a.length)];
+const DIG = [7,7,6,6,5,5,4,4,0,0,1,2,3];
+function randPerm() { return (pick([7,7,6,6,5,4]) << 6) | (pick(DIG) << 3) | pick(DIG); }
+function nearPerms(v, n, fmt) {
+  const out = new Set(); const want = fmt(v); let guard = 0;
+  while (out.size < n && guard++ < 200) {
+    let w = v ^ (1 << Math.floor(Math.random() * 9));
+    if (Math.random() < .4) w = v ^ (1 << Math.floor(Math.random() * 9)) ^ (1 << Math.floor(Math.random() * 9));
+    if (Math.random() < .2) w = randPerm();
+    const f = fmt(w); if (f !== want) out.add(f);
+  }
+  return [...out];
+}
+function applySym(v, op) {
+  const m = op.match(/^([ugoa]+)([+\-=])([rwx]+)$/); let who = m[1].includes('a') ? 'ugo' : m[1];
+  let bits = 0; for (const ch of m[3]) bits |= { r: 4, w: 2, x: 1 }[ch];
+  for (const w of who) {
+    const sh = { u: 6, g: 3, o: 0 }[w];
+    if (m[2] === '+') v |= bits << sh; else if (m[2] === '-') v &= ~(bits << sh); else v = (v & ~(7 << sh)) | (bits << sh);
+  }
+  return v;
+}
+const GENS = [
+  () => { const v = randPerm(); return { k: 'cmd', g: '변환', q: `${permStr(v)} 를 숫자로 쓰면?`, a: oct3(v), wrongs: nearPerms(v, 3, oct3) }; },
+  () => { const v = randPerm(); return { k: 'cmd', g: '변환', q: `${oct3(v)} 을 rwx 기호로 쓰면?`, a: permStr(v), perm: true, wrongs: nearPerms(v, 3, permStr) }; },
+  () => {
+    const m = pick([0o022,0o002,0o027,0o077,0o007,0o026,0o037,0o033,0o023,0o072,0o066]); const dir = Math.random() < .5;
+    const v = dir ? (0o777 & ~m) : (0o666 & ~m); const f = oct3;
+    return { k: 'cmd', g: 'umask', q: `umask 가 ${oct3(m)} 일 때 새로 만든 ${dir ? '디렉터리' : '파일'}의 권한은? (숫자)`, a: f(v), ex: `${dir ? '디렉터리 777' : '파일 666'} 에서 ${oct3(m)} 에 켜진 권한을 끔 → ${permStr(v)}`, wrongs: [...new Set([f(dir ? 0o666 & ~m : 0o777 & ~m), f(v ^ 0o011), f(v ^ 0o022), f(v ^ 0o100)])].filter(x => x !== f(v)).slice(0, 3) };
+  },
+  () => {
+    const v = randPerm(); const who = pick(['u','g','o','go','ug','a','uo']); const sign = pick(['+','+','-','-','=']);
+    const what = pick(['r','w','x','wx','rw','rx','rwx']); const op = who + sign + what; const r = applySym(v, op);
+    return { k: 'cmd', g: '변환', q: `test.txt 의 현재 권한이 ${permStr(v)} 이다. chmod ${op} test.txt 를 실행하면?`, a: permStr(r), perm: true, wrongs: nearPerms(r, 3, permStr) };
+  },
+  () => {
+    const v = randPerm();
+    return { k: 'cmd', g: '변환', q: `a.txt 의 권한을 ${permStr(v)} 로 바꾸는 명령 (숫자 모드)`, a: `chmod ${oct3(v)} a.txt`, wrongs: nearPerms(v, 3, x => `chmod ${oct3(x)} a.txt`) };
+  },
+];
+let genSeq = 0;
+function makeGen() { const it = pick(GENS)(); it.c = 5; it.id = 'g' + Date.now().toString(36) + (genSeq++); it.alt = []; it.ex = it.ex || ''; it.ctx = ''; it.gen = true; return it; }
+
+// ───── 채점 ─────
+function norm(s) {
+  return String(s).replace(/[–—−]/g, '-').replace(/["'“”‘’`]/g, '').replace(/^\s*[$#]\s+/, '')
+    .replace(/\s*([|>])\s*/g, '$1').replace(/\s+/g, ' ').trim().replace(/;$/, '').trim();
+}
+function canon(cmd, it) {
+  let n = norm(cmd);
+  if (it.key) return n.toLowerCase().replace(/^\^/, 'ctrl+').replace(/^:/, '').replace(/[\s\-+]+/g, '+');
+  if (it.perm) return n.replace(/^-(?=.{9}$)/, '');
+  if (/[|>$&()]/.test(n)) return n;
+  const t = n.split(' '); if (t.length <= 2) return n;
+  const head = t[0], tail = t[t.length - 1], mid = t.slice(1, -1), parts = [];
+  for (let i = 0; i < mid.length; i++) {
+    if (mid[i].startsWith('-') && i + 1 < mid.length && !mid[i + 1].startsWith('-')) { parts.push(mid[i] + ' ' + mid[i + 1]); i++; }
+    else parts.push(mid[i]);
+  }
+  return head + '|' + parts.sort().join(',') + '|' + tail;
+}
+function splitCmds(s) { return String(s).split(/\n|;|&&/).map(x => x.trim()).filter(Boolean); }
+function sameSet(a, b) { if (a.length !== b.length) return false; const x = [...a].sort(), y = [...b].sort(); return x.every((v, i) => v === y[i]); }
+function gradeTyped(input, it) {
+  const mine = splitCmds(input).map(c => canon(c, it));
+  if (!mine.length) return false;
+  const answers = [it.a, ...it.alt].map(a => (Array.isArray(a) ? a : [a]).map(c => canon(c, it)));
+  return answers.some(a => sameSet(a, mine));
+}
+const shown = a => Array.isArray(a) ? a.join('\n') : a;
+
+// ───── 저장 ─────
+const KEY = 'linux-final-56-10-v1';
+let ST = load();
+function load() { try { const s = JSON.parse(localStorage.getItem(KEY)); if (s && s.s) return Object.assign({ wrong: [], star: [], gen: {}, pref: {} }, s); } catch (e) {} return { s: {}, wrong: [], star: [], gen: {}, pref: {} }; }
+function save() { try { localStorage.setItem(KEY, JSON.stringify(ST)); } catch (e) {} }
+function record(it, ok) {
+  const r = ST.s[it.id] || (ST.s[it.id] = { n: 0, ok: 0, st: 0 });
+  r.n++; if (ok) { r.ok++; r.st++; } else r.st = 0;
+  const w = ST.wrong.indexOf(it.id);
+  if (!ok && w < 0) { ST.wrong.push(it.id); if (it.gen) ST.gen[it.id] = strip(it); }
+  if (ok && w >= 0 && r.st >= 2) { ST.wrong.splice(w, 1); if (it.gen) delete ST.gen[it.id]; }
+  save();
+}
+function strip(it) { const { id, c, g, k, q, a, ex, ctx, alt, key, perm, wrongs, gen } = it; return { id, c, g, k, q, a, ex, ctx, alt, key, perm, wrongs, gen }; }
+
+// ───── 문제 목록 ─────
+Q.forEach((it, i) => { it.id = it.c + '-' + i; });
+const BY = Object.fromEntries(Q.map(it => [it.id, it]));
+const find = id => BY[id] || ST.gen[id];
+
+const pref = Object.assign({ ch: 'all', kind: 'all', mode: 'type', set: 'all', shuffle: true }, ST.pref);
+function pool() {
+  let p;
+  if (pref.set === 'wrong') p = ST.wrong.map(find).filter(Boolean);
+  else if (pref.set === 'star') p = ST.star.map(find).filter(Boolean);
+  else p = Q.slice();
+  if (pref.ch !== 'all') p = p.filter(it => String(it.c) === pref.ch);
+  if (pref.kind !== 'all') p = p.filter(it => it.k === pref.kind);
+  return p;
+}
+function genCount() {
+  if (pref.set !== 'all' || pref.kind === 'say') return 0;
+  if (pref.ch === '5') return 12; if (pref.ch === 'all') return 8; return 0;
+}
+function shuffle(a) { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+
+let S = null; // 세션
+function newRound() {
+  const base = pool().map(it => it.id); const n = genCount();
+  const list = base.concat(Array(n).fill('GEN'));
+  return pref.shuffle ? shuffle(list) : list;
+}
+function start() {
+  ST.pref = pref; save();
+  const list = newRound();
+  S = { list, i: 0, round: 1, done: 0, right: 0, cur: null, phase: 'ask', typed: '', choice: null, ok: null };
+  if (!list.length) { S.cur = null; render(); return; }
+  loadCur(); render();
+}
+function loadCur() {
+  const id = S.list[S.i];
+  S.cur = id === 'GEN' ? makeGen() : find(id);
+  S.phase = 'ask'; S.typed = ''; S.ok = null; S.choice = null;
+  S.opts = pref.mode === 'choice' ? choicesFor(S.cur) : null;
+}
+function next() {
+  S.i++;
+  if (S.i >= S.list.length) {
+    if (pref.set === 'wrong') { const l = newRound(); if (!l.length) { S.cur = null; render(); return; } S.list = l; }
+    else S.list = newRound();
+    S.i = 0; S.round++;
+  }
+  loadCur(); render();
+}
+function choicesFor(it) {
+  let wrong = [];
+  if (it.wrongs) wrong = it.wrongs.slice(0, 3);
+  else {
+    const right = shown(it.a);
+    const same = Q.filter(x => x !== it && x.k === it.k && x.g === it.g && shown(x.a) !== right);
+    const near = Q.filter(x => x !== it && x.k === it.k && x.c === it.c && x.g !== it.g && shown(x.a) !== right);
+    const seen = new Set([right]);
+    for (const x of shuffle(same).concat(shuffle(near))) { const s = shown(x.a); if (!seen.has(s)) { seen.add(s); wrong.push(s); } if (wrong.length >= 3) break; }
+  }
+  const opts = shuffle([{ t: shown(it.a), ok: true }, ...wrong.map(t => ({ t, ok: false }))]);
+  return opts;
+}
+
+// ───── 화면 ─────
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const CH_NAME = { 5: '5장 권한', 6: '6장 프로세스', 10: '10장 사용자' };
+
+function seg(id, key, items) {
+  return `<div class="seg" id="${id}">` + items.map(([v, label, sub]) => `<button type="button" data-k="${key}" data-v="${v}" class="${pref[key] === v ? 'on' : ''}">${label}${sub !== undefined ? `<small>${sub}</small>` : ''}</button>`).join('') + '</div>';
+}
+function renderSide() {
+  const cnt = ch => Q.filter(x => ch === 'all' || String(x.c) === ch).length;
+  $('#side').innerHTML =
+    `<div class="label">범위</div>` + seg('chSeg', 'ch', [['all', '전체', cnt('all')], ['5', '5장', cnt('5')], ['6', '6장', cnt('6')], ['10', '10장', cnt('10')]]) +
+    `<div class="label">문제</div>` + seg('setSeg', 'set', [['all', '전부'], ['wrong', '오답', ST.wrong.length], ['star', '찜', ST.star.length]]) +
+    `<div class="label">종류</div>` + seg('kindSeg', 'kind', [['all', '전부'], ['cmd', '명령어 · 숫자'], ['say', '설명']]) +
+    `<div class="label">푸는 방식</div>` + seg('modeSeg', 'mode', [['type', '직접 쓰기'], ['card', '카드'], ['choice', '4지선다']]) +
+    `<label class="chk"><input type="checkbox" id="shuf" ${pref.shuffle ? 'checked' : ''}> 순서 섞기</label>` +
+    `<div class="stats"><div><b>${Object.values(ST.s).reduce((a, r) => a + r.n, 0)}</b><span>누적 풀이</span></div><div><b>${acc()}</b><span>정답률</span></div><div><b>${ST.wrong.length}</b><span>복습할 오답</span></div></div>` +
+    `<button type="button" class="link" id="reset">기록 초기화</button>`;
+  $('#side').querySelectorAll('.seg button').forEach(b => b.onclick = () => { pref[b.dataset.k] = b.dataset.v; renderSide(); start(); });
+  $('#shuf').onchange = e => { pref.shuffle = e.target.checked; start(); };
+  $('#reset').onclick = () => { if (confirm('누적 기록 · 오답 · 찜을 모두 지울까?')) { ST = { s: {}, wrong: [], star: [], gen: {}, pref }; save(); renderSide(); start(); } };
+}
+function acc() { let n = 0, ok = 0; for (const r of Object.values(ST.s)) { n += r.n; ok += r.ok; } return n ? Math.round(ok / n * 100) + '%' : '—'; }
+
+function render() {
+  renderSide();
+  const box = $('#quiz');
+  if (!S || !S.cur) {
+    box.innerHTML = `<div class="empty"><h2>${pref.set === 'wrong' ? '복습할 오답이 없어' : pref.set === 'star' ? '찜한 문제가 없어' : '문제가 없어'}</h2><p>범위나 문제 설정을 바꿔 봐.</p></div>`;
+    return;
+  }
+  const it = S.cur; const typeable = it.k === 'cmd';
+  const mode = pref.mode === 'type' && !typeable ? 'card' : pref.mode;
+  const starred = ST.star.includes(it.id);
+  const total = S.list.length;
+  let h = `<div class="meta"><span class="pill">${CH_NAME[it.c]}</span><span class="pill soft">${esc(it.g)}</span>${it.k === 'say' ? '<span class="pill say">설명</span>' : ''}${it.gen ? '<span class="pill gen">새 숫자</span>' : ''}<span class="grow"></span><span class="count">${S.round > 1 ? S.round + '바퀴 · ' : ''}${S.i + 1} / ${total}</span></div>`;
+  h += `<div class="bar"><i style="width:${(S.i / total * 100).toFixed(1)}%"></i></div>`;
+  h += `<h2 class="q">${esc(it.q).replace(/\n/g, '<br>')}</h2>`;
+  if (it.ctx) h += `<pre class="ctx">${esc(it.ctx)}</pre>`;
+
+  if (mode === 'type') {
+    const multi = Array.isArray(it.a) || it.alt.some(Array.isArray);
+    if (S.phase === 'ask') {
+      h += multi ? `<textarea id="inp" rows="3" placeholder="한 줄에 명령 하나씩" autocapitalize="off" autocorrect="off" spellcheck="false"></textarea>`
+                 : `<input id="inp" type="text" placeholder="여기에 쓰고 Enter" autocapitalize="off" autocorrect="off" spellcheck="false" autocomplete="off">`;
+      h += `<div class="row"><button class="ghost" id="giveup" type="button">모르겠어</button><button class="primary" id="submit" type="button">채점</button></div>`;
+    } else {
+      h += `<pre class="mine ${S.ok ? 'ok' : 'no'}">${esc(S.typed || '(안 씀)')}</pre>`;
+      h += fb(it, S.ok);
+      if (!S.ok && S.typed) h += `<button class="tiny" id="override" type="button">맞게 쓴 거야 (정답으로 바꾸기)</button>`;
+    }
+  } else if (mode === 'card') {
+    if (S.phase === 'ask') h += `<div class="row"><span class="grow hint">머릿속으로 답하고 넘겨 봐</span><button class="primary" id="reveal" type="button">답 보기</button></div>`;
+    else if (S.ok === null) h += `<div class="answer ${it.k}">${esc(shown(it.a))}</div>${it.ex ? `<p class="ex">${esc(it.ex)}</p>` : ''}<div class="row"><button class="bad" id="markNo" type="button">✗ 몰랐어</button><button class="good" id="markOk" type="button">✓ 알았어</button></div>`;
+    else h += fb(it, S.ok);
+  } else {
+    h += `<div class="opts ${it.k}">` + S.opts.map((o, i) => {
+      let cls = '';
+      if (S.phase === 'done') { if (o.ok) cls = 'right'; else if (S.choice === i) cls = 'wrongpick'; }
+      return `<button type="button" class="opt ${cls}" data-i="${i}" ${S.phase === 'done' ? 'disabled' : ''}><span class="n">${i + 1}</span><span class="t">${esc(o.t)}</span></button>`;
+    }).join('') + `</div>`;
+    if (S.phase === 'done') h += fb(it, S.ok, true);
+  }
+
+  h += `<div class="foot"><button class="star ${starred ? 'on' : ''}" id="star" type="button">${starred ? '★ 찜함' : '☆ 찜'}</button><span class="grow"></span>${S.phase === 'done' ? '<button class="primary" id="next" type="button">다음 →</button>' : '<button class="ghost" id="skip" type="button">건너뛰기</button>'}</div>`;
+  box.innerHTML = h;
+
+  const inp = $('#inp');
+  if (inp) {
+    inp.focus();
+    inp.onkeydown = e => { if (e.key === 'Enter' && !(inp.tagName === 'TEXTAREA' && (e.shiftKey || !e.ctrlKey))) { e.preventDefault(); submit(); } };
+    if (inp.tagName === 'TEXTAREA') inp.onkeydown = e => { if (e.key === 'Enter' && e.ctrlKey) { e.preventDefault(); submit(); } };
+  }
+  const on = (id, f) => { const el = $('#' + id); if (el) el.onclick = f; };
+  on('submit', submit);
+  on('giveup', () => { S.typed = ''; finish(false); });
+  on('override', () => { const r = ST.s[it.id]; if (r) { r.ok++; r.st = Math.max(1, r.st + 1); } const w = ST.wrong.indexOf(it.id); if (w >= 0 && (!r || r.st >= 2)) ST.wrong.splice(w, 1); save(); S.ok = true; render(); });
+  on('reveal', () => { S.phase = 'show'; render(); });
+  on('markOk', () => finish(true));
+  on('markNo', () => finish(false));
+  on('next', next);
+  on('skip', next);
+  on('star', () => { const k = ST.star.indexOf(it.id); if (k >= 0) ST.star.splice(k, 1); else { ST.star.push(it.id); if (it.gen) ST.gen[it.id] = strip(it); } save(); render(); });
+  box.querySelectorAll('.opt').forEach(b => b.onclick = () => { S.choice = +b.dataset.i; finish(S.opts[S.choice].ok); });
+  const nb = $('#next'); if (nb && !inp) nb.focus();
+}
+function fb(it, ok, isChoice) {
+  return `<div class="fb ${ok ? 'ok' : 'no'}"><strong>${ok ? '정답' : '틀림'}</strong>${!isChoice || !ok ? `<pre class="ans ${it.k}">${esc(shown(it.a))}</pre>` : ''}${it.alt.length ? `<p class="alt">이것도 정답: ${esc(it.alt.map(shown).join('  /  '))}</p>` : ''}${it.ex ? `<p>${esc(it.ex)}</p>` : ''}</div>`;
+}
+function submit() { const v = $('#inp').value; S.typed = v; finish(gradeTyped(v, S.cur)); }
+function finish(ok) { S.ok = ok; S.phase = 'done'; record(S.cur, ok); render(); }
+
+document.addEventListener('keydown', e => {
+  if (!S || !S.cur) return;
+  const tag = (e.target.tagName || '').toLowerCase(); if (tag === 'input' || tag === 'textarea') return;
+  if (S.phase === 'done' && (e.key === 'Enter' || e.key === 'ArrowRight')) { e.preventDefault(); next(); return; }
+  if (S.phase === 'ask' && $('#reveal') && (e.key === ' ' || e.key === 'Enter')) { e.preventDefault(); S.phase = 'show'; render(); return; }
+  if (S.phase === 'show' && S.ok === null) { if (e.key === 'o' || e.key === '1') finish(true); if (e.key === 'x' || e.key === '2') finish(false); return; }
+  if (S.phase === 'ask' && S.opts && /^[1-4]$/.test(e.key)) { const i = +e.key - 1; if (S.opts[i]) { S.choice = i; finish(S.opts[i].ok); } }
+});
+
+$('#total').textContent = Q.length;
+start();
+
+</script>
+</body>
+</html>
